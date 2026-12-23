@@ -3,10 +3,12 @@ public class Member{
     private String memberId;
     private String name;
     private int borrowedCount;
-    public Member(String memberId, String name) throws IllegalArgumentException{
+    private int maxBorrowLimit;
+    public Member(String memberId, String name, int maxBorrowLimit) throws IllegalArgumentException{
         borrowedCount = 0;
         setName(name);
         setId(memberId);
+        this.maxBorrowLimit = maxBorrowLimit;
 
     }
     public void setId(String memberId) throws IllegalArgumentException{
