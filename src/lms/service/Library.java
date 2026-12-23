@@ -3,25 +3,34 @@ import java.util.List;
 import java.util.ArrayList;
 import lms.model.*;
 public class Library{
-    private final List<Book> books = new ArrayList<>();
+    private final List<LibraryItem> items = new ArrayList<>();
     private final List<Member> members = new ArrayList<>();
-    public void addBook(Book book) throws IllegalArgumentException{
-        books.add(book);
+    public void addItem(LibraryItem item) throws IllegalArgumentException{
+        items.add(item);
+        System.out.println("Added via addItem(LibraryItem) "+item.getTitle());
+    }
+    public void addItem(Book book) throws IllegalArgumentException{
+        items.add(book);
+        System.out.println("Added via addItem(Book) "+book.getTitle());
+    }
+    public void addItem(DVD dvd) throws IllegalArgumentException{
+        items.add(dvd);
+        System.out.println("Added via addItem(DVD) "+dvd.getTitle());
     }
     public void addMember(Member member) throws IllegalArgumentException{
         members.add(member);
     }
-    public List<Book> getBooks(){
-        return books;
+    public List<LibraryItem> getItems(){
+        return items;
     }
     public List<Member> getMembers(){
         return members;
     }
-    public void listBooks() {
-        System.out.println("--- Books in the library ---");
+    public void listItems() {
+        System.out.println("--- Items in the library ---");
 
-        for (Book book : books) {
-            System.out.println(book);
+        for (LibraryItem item : items) {
+            System.out.println(item);
         }
     }
     public void listMembers() {
@@ -31,5 +40,16 @@ public class Library{
             System.out.println(member);
         }
     }
+    public void printAllLateFees(int daysLate){
+        for(LibraryItem item : items){
+            System.out.println(item.getTitle()+" : "+item.calculateLateFee(daysLate));
+        }
+    }
+    public void streamIfPossible(LibraryItem item){
+        if(item instanceof DVD dvd){
+            System.out.println("Streaming "+dvd.getTitle()+"("+dvd.getDurationMinutes()+" min)");
+        }
+    }
+
 
 }
