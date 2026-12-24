@@ -1,31 +1,40 @@
 package lms.service;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
 import lms.model.*;
-public class Library{
+public class Library {
     private final List<LibraryItem> items = new ArrayList<>();
     private final List<Member> members = new ArrayList<>();
-    public void addItem(LibraryItem item) throws IllegalArgumentException{
+
+    public void addItem(LibraryItem item) throws IllegalArgumentException {
         items.add(item);
-        System.out.println("Added via addItem(LibraryItem) "+item.getTitle());
+        System.out.println("Added via addItem(LibraryItem) " + item.getTitle());
     }
-    public void addItem(Book book) throws IllegalArgumentException{
+
+    public void addItem(Book book) throws IllegalArgumentException {
         items.add(book);
-        System.out.println("Added via addItem(Book) "+book.getTitle());
+        System.out.println("Added via addItem(Book) " + book.getTitle());
     }
-    public void addItem(DVD dvd) throws IllegalArgumentException{
+
+    public void addItem(DVD dvd) throws IllegalArgumentException {
         items.add(dvd);
-        System.out.println("Added via addItem(DVD) "+dvd.getTitle());
+        System.out.println("Added via addItem(DVD) " + dvd.getTitle());
     }
-    public void addMember(Member member) throws IllegalArgumentException{
+
+    public void addMember(Member member) throws IllegalArgumentException {
         members.add(member);
     }
-    public List<LibraryItem> getItems(){
+
+    public List<LibraryItem> getItems() {
         return items;
     }
-    public List<Member> getMembers(){
+
+    public List<Member> getMembers() {
         return members;
     }
+
     public void listItems() {
         System.out.println("--- Items in the library ---");
 
@@ -33,6 +42,7 @@ public class Library{
             System.out.println(item);
         }
     }
+
     public void listMembers() {
         System.out.println("--- Registered members ---");
 
@@ -40,16 +50,39 @@ public class Library{
             System.out.println(member);
         }
     }
-    public void printAllLateFees(int daysLate){
-        for(LibraryItem item : items){
-            System.out.println(item.getTitle()+" : "+item.calculateLateFee(daysLate));
-        }
-    }
-    public void streamIfPossible(LibraryItem item){
-        if(item instanceof DVD dvd){
-            System.out.println("Streaming "+dvd.getTitle()+"("+dvd.getDurationMinutes()+" min)");
+
+    public void printAllLateFees(int daysLate) {
+        for (LibraryItem item : items) {
+            System.out.println(item.getTitle() + " : " + item.calculateLateFee(daysLate));
         }
     }
 
+    public void streamIfPossible(LibraryItem item) {
+        if (item instanceof DVD dvd) {
+            System.out.println("Streaming " + dvd.getTitle() + "(" + dvd.getDurationMinutes() + " min)");
+        }
+    }
 
-}
+    public void lend(Loanable thing, Member member) {
+        thing.loan(member);
+    }
+
+    public void reserveIfPossible(LibraryItem item, Member member) {
+        if (item instanceof Reservable r) {
+            r.reserve(member);
+
+        } else {
+            System.out.println(item.getTitle() + " cannot be reserved");
+        }
+    }
+    public void printMembersByActivity(){
+        Collections.sort(members);
+        for(Member member : members){
+            System.out.println(member.getName()+" ("+member.getBorrowedCount()+" borrowed)");
+        }
+
+    }
+
+    }
+
+

@@ -1,5 +1,5 @@
 package lms.model;
-public class LibraryItem {
+public abstract class LibraryItem implements Loanable {
     private String id;
     private String title;
     private boolean isBorrowed;
@@ -35,15 +35,33 @@ public class LibraryItem {
     public boolean isBorrowed(){
         return isBorrowed;
     }
-    public double calculateLateFee(int daysLate) {
-        return daysLate * 10.0;
-    }
+    public abstract double calculateLateFee(int daysLate);
     public String toString() {
         return getClass().getSimpleName() +
                 "{id='" + id +
                 "', title='" + title +
                 "', borrowed=" + isBorrowed + "}";
     }
+    @Override
+    public void loan(Member member){
+        if(member.getMaxBorrowLimit()== member.getBorrowedCount()){
+            System.out.println("Member has reached to max borrow limit.");
+        }
+        else if(isBorrowed){
+            System.out.println("The item is already on loan.");
+        }
+        else {
+            isBorrowed = true;
+            member.incrementBorrowedCount();
+            System.out.println(title+" loaned to "+member.getName());
+        }
+    }
+    @Override
+    public void returnItem(){
+        isBorrowed = false;
+        System.out.println(title+" returned");
+    }
+
 
 
 }
