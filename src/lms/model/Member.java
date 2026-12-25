@@ -40,6 +40,10 @@ public class Member implements Comparable<Member>{
         setBorrowedCount(this.borrowedCount + 1);
 
     }
+    public void decrementBorrowedCount(){
+        setBorrowedCount(this.borrowedCount - 1);
+
+    }
     public String toString(){
             return "Member{id='" + memberId +
                     "', name='" + name +
@@ -53,6 +57,9 @@ public class Member implements Comparable<Member>{
     }
     public String getName(){
         return name;
+    }
+    public String getMemberId(){
+        return memberId;
     }
     @Override
     public int compareTo(Member other) {

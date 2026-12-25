@@ -1,8 +1,12 @@
 package lms.model;
+
+import lms.exception.ItemNotAvailableException;
+
 public abstract class LibraryItem implements Loanable {
     private String id;
     private String title;
     private boolean isBorrowed;
+    private Member borrower;
     public LibraryItem(String id, String title){
         setTitle(title);
         setId(id);
@@ -43,23 +47,32 @@ public abstract class LibraryItem implements Loanable {
                 "', borrowed=" + isBorrowed + "}";
     }
     @Override
-    public void loan(Member member){
+    public void loan(Member member) throws ItemNotAvailableException {
         if(member.getMaxBorrowLimit()== member.getBorrowedCount()){
             System.out.println("Member has reached to max borrow limit.");
+            throw new ItemNotAvailableException(member.getName()+" has reached the limit of "+member.getMaxBorrowLimit()+" items");
         }
         else if(isBorrowed){
-            System.out.println("The item is already on loan.");
+            throw new ItemNotAvailableException(title+" is already on loan");
         }
         else {
             isBorrowed = true;
             member.incrementBorrowedCount();
+            borrower = member;
             System.out.println(title+" loaned to "+member.getName());
         }
     }
     @Override
-    public void returnItem(){
-        isBorrowed = false;
-        System.out.println(title+" returned");
+    public void returnItem() throws ItemNotAvailableException{
+        if(!isBorrowed){
+            throw new ItemNotAvailableException(title+" is not on a loan.");
+        }
+        else {
+            isBorrowed = false;
+            borrower.decrementBorrowedCount();
+            borrower = null;
+            System.out.println(title+" returned");
+        }
     }
 
 
