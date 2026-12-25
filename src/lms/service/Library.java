@@ -3,6 +3,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
+
+import com.sun.jdi.event.ExceptionEvent;
+import lms.exception.ItemNotAvailableException;
+import lms.exception.MemberNotFoundException;
 import lms.model.*;
 public class Library {
     private final List<LibraryItem> items = new ArrayList<>();
@@ -63,7 +67,7 @@ public class Library {
         }
     }
 
-    public void lend(Loanable thing, Member member) {
+    public void lend(Loanable thing, Member member) throws ItemNotAvailableException {
         thing.loan(member);
     }
 
@@ -82,7 +86,40 @@ public class Library {
         }
 
     }
+    public Member findMember(String memberId) throws MemberNotFoundException{
+        for(Member member : members){
+            if(member.getMemberId().equals(memberId)){
+                return member;
+            }
+        }
+        throw new MemberNotFoundException(memberId);
+    }
+    public LibraryItem findItem(String itemId) throws ItemNotAvailableException{
+        for(LibraryItem item : items){
+            if(item.getId().equals(itemId)){
+                return item;
+            }
+        }
+        throw new ItemNotAvailableException("Not found");
 
     }
+    public void borrowItem(String itemId, String memberId) throws ItemNotAvailableException{
+        Member relatedMember;
+        LibraryItem relatedItem;
+        relatedItem = findItem(itemId);
+        relatedMember = findMember(memberId);
+        relatedItem.loan(relatedMember);
+    }
+    public void returnItem(String itemId) throws ItemNotAvailableException{
+        LibraryItem relatedItem;
+        relatedItem = findItem(itemId);
+        relatedItem.returnItem();
+    }
+
+
+
+    }
+
+
 
 
